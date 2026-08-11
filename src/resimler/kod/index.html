@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!doctype html>
+
+    <head>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <title>Title</title>
+        <!-- Required meta tags -->
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <!-- Bootstrap CSS v5.3.8 -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+            crossorigin="anonymous" />
+        <style>
+
+            body {
+
+                height: 100vh;
+                margin: 0;
+                background: radial-gradient(circle at top left, rgba(192, 38, 38, 0.25), transparent 70%),
+                    radial-gradient(circle at bottom right, rgba(21, 21, 118, 0.45), transparent 80%),
+                    radial-gradient(circle at top right, rgba(0, 102, 204, 0.35), transparent 75%),
+                    linear-gradient(160deg, #0b0f1a 0%, #1a2238 100%);
+            }
+            body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: inherit;
+  filter: blur(20px);
+  z-index: -1;
+}
+
+
+            .carousel-control-prev .carousel-control-next {
+                width: 5%;
+                /* buton genişliği */
+            }
+
+            .carousel-control-prev {
+                left: -60px;
+                /* slider dışına taşı */
+            }
+
+            .carousel-control-next {
+                right: -60px;
+                /* slider dışına taşı */
+            }
+
+            .carousel-control-prev-icon,
+            .carousel-control-next-icon {
+                filter: invert(100%);
+                /* ikonları beyaz yapar */
+                width: 3rem;
+                /* daha büyük görünür */
+                height: 3rem;
+
+
+            }
+
+            .carousel-item img {
+                width: 100%;
+                /* ekran genişliğine uyum sağlar */
+                height: auto;
+                /* yüksekliği otomatik ayarlanır */
+                max-height: 500px;
+                /* masaüstünde en fazla 500px yüksek olsun */
+                object-fit: contain;
+                /* resmin tamamını gösterir, kırpmaz */
+            }
+
+            .carousel-caption {
+                bottom: 10px;
+                left: 5%;
+                right: 5%;
+                text-align: center;
+                word-wrap: break-word;
+            }
+
+            .carousel-caption h5,
+            .carousel-caption p {
+                font-size: 1rem;
+                line-height: 1.3;
+            }
+
+            .carousel-indicators [data-bs-target] {
+                background-color: white;
+                /* noktaları beyaz yapar */
+            }
+
+            .carousel-indicators .active {
+                background-color: #DAA520;
+                /* aktif olanı altın sarısı gibi farklı renkte gösterebilirsin */
+            }
+     input[type="file"]::file-selector-button {
+  background-color: #070547;   /* normal */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;   /* yumuşak geçiş */
+}
+
+input[type="file"]::file-selector-button:hover {
+  background-color: #DAA520;
+  transform: scale(1.05);
+}
+
+input[type="file"]::file-selector-button:focus,
+input[type="file"]::file-selector-button:active {
+  background-color: #d10707;   /* tıklanınca kırmızı örnek */
+  color: white;
+  outline: none;               /* varsayılan mavi çerçeveyi kaldır */
+}
+.form-container {
+  border: 8px solid #ffffffaf;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #070547;
+  transition: all 0.3s ease;
+  width: 900px;          /* istediğin genişlik */
+  margin: 0 auto;        /* ortalamak için */
+}
+
+.form-container:hover {
+  box-shadow: 0 0 20px #DAA520;
+  transform: scale(1.02);
+}
+.card {
+     border: 8px solid #ffffffaf;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #070547;
+  transition: all 0.3s ease;
+  margin: 0 auto;        /* ortalamak için */
+}
+.card:hover {
+      box-shadow: 0 0 20px #DAA520;
+  transform: scale(1.02);
+}
+.about-container {
+     border: 8px solid #ffffffaf;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #070547;
+  transition: all 0.3s ease;
+  width: 900px;          /* istediğin genişlik */
+  margin: 0 auto; 
+}
+  .about-container:hover {
+        box-shadow: 0 0 20px #DAA520;
+  transform: scale(1.02);
+  }
+
+
+
+
+
+
+
+            /* Mobil uyum için */
+            @media (max-width: 768px) {
+                .carousel-caption h5 {
+                    font-size: 0.9rem;
+                }
+
+                .carousel-caption p {
+                    font-size: 0.7rem;
+                }
+            }
+
+
+
+            .skills-container {
+                border: 8px solid #ffffffaf;
+                padding: 20px;
+                border-radius: 10px;
+                background-color: #070547;
+                transition: all 0.3s ease;
+                width: 900px;          /* istediğin genişlik */
+                margin: 0 auto;        /* ortalamak için */
+            }
+            .skills-container:hover {
+                box-shadow: 0 0 20px #DAA520;
+                transform: scale(1.02);
+            }
+      .custom-navbar {
+  background: #2E1A47 !important;
+}
+.custom-navbar nav {
+  color: white !important;
+  gap: 100px;
+}
+.nav-btn {
+    background-color: #2E1A47 !important;
+    border-color: #aa8ad1 !important;
+}
+.nav-btn:hover {
+    background-color: #DAA520 !important;
+    border-color: #DAA520 !important;
+}
+</style>
+    </head>
+
+
+    <header>
+        <!-- place navbar here -->
+    </header>
+    <main></main>
+    <footer>
+        <!-- place footer here -->
+    </footer>
+    <!-- Bootstrap JavaScript Bundle (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+
+
+
+
+
+
+
+
+
+
+        <!--NAVBAR MENU-->
+
+
+
+    <nav class="custom-navbar navbar-expand-lg fixed-top bg-body-tertiary" data-bs-theme="dark" style="background-color: #070547;">
+        <div class="container-fluid" style="height: 100px; display: flex; align-items: center;">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#" style="color: white; font-weight: bold;margin-right: 70px; "> <i class="fa-solid fa-house"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a  class="nav-link" href="#about" style="color: white; margin-right: 80px;"><strong><i class="fa-solid fa-user"></i>About</strong></a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false" style="color: white; margin-right: 80px;">
+                            <strong><i class="fa-solid fa-briefcase"></i>projects</strong>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="https://github.com/yusufaynas/web-site-demo" target="_blank" style="color: rgb(255, 255, 255);"><strong><i class="fa-solid fa-globe"></i>web-demo</strong></a></li>
+                            <li><a class="dropdown-item" href="https://github.com/yusufaynas/qr-menu" target="_blank" style="color: rgb(255, 255, 255);"><strong><i class="fa-solid fa-qrcode"></i>Qr-menu</strong></a></li>
+                            <li><a class="dropdown-item" href="https://github.com/yusufaynas/EV-K-RALAMA" target="_blank" style="color: rgb(255, 255, 255);"><strong><i class="fa-solid fa-code"></i> c# project</strong></a></li>
+                            <li><a class="dropdown-item" href="https://github.com/yusufaynas/library-demo" target="_blank" style="color: rgb(255, 255, 255)  ;"><strong><i class="fa-solid fa-book"></i>library demo</strong></a></li>
+                        </ul>
+                        <li class="nav-item">
+                        <a  class="nav-link" href="#skills" style="color: white; margin-right: 80px;"><strong><i class="fa-solid fa-code"></i>Skills</strong></a>
+                    </li>
+                    <li class="nav-item"></li>
+                    <a style="color: white; margin-right: 80px;" class="nav-link contact" href="#contact"> <strong><i class="fa-solid fa-envelope"></i>contact</strong></a>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                    <button class="nav-btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+    <!--CAROUSEL SLIDER-->
+
+
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-12 text-center" style="margin-top: 100px;">
+                <strong>
+                    <h1 style="font-weight: bold; font-style: italic; color: white;">Welcome to My Website</h1>
+                </strong>
+                <p style="color: white;">projects I have been involved in and implemented to date</p>
+            </div>
+        </div>
+
+
+        <div class="container mt-5">
+
+
+            <div id="carouselExampleDark" class="carousel carousel-dark slide">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="0" class="active"
+                        aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="1"
+                        aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="2"
+                        aria-label="Slide 3"></button>
+                    <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="3"
+                        aria-label="Slide 4"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active" data-bs-interval="10000">
+                        <img src="/resimler/ccharp.jpg" class="d-block w-100" alt="...">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5 style="color: #DAA520;"> <strong> C# Real Estate Management System</strong> </h5>
+                        </div>
+                    </div>
+                    <div class="carousel-item" data-bs-interval="2000">
+                        <img src="/resimler/qr-menu.jpg" class="d-block w-100" alt="...">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5 style="color: #DAA520; font-weight: bold;   ">Python & JavaScript QR Menu </h5>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="/resimler/lıbrary.jpg" class="d-block w-100" alt="...">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5 style="color: #DAA520; font-weight: bold;   ">JavaScript Demo Library App</h5>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="/resimler/profıtolıo.jpg" class="d-block w-100" alt="...">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5 style="color: #DAA520; font-weight: bold;  ">Professional Portfolio </h5>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleDark"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleDark"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+<!--ABOUT ME AND SKILLS-->
+
+    <div id="about" class="about-container mt-5">
+        <div class="row">
+            <div class="col-md-12" style="text-align: center; margin-top: 50px;">
+                <h2 style="font-weight: bold; font-style: italic; color: white; margin-bottom: 50px;">About Me</h2>
+                <p style="color: white; font-weight: bold;">I am a passionate developer with experience in various programming languages
+                    and frameworks. I enjoy creating innovative solutions and continuously learning new technologies.
+
+                    I am Yusuf, a computer programming graduate and a frontend-focused intern at DELTA Smart
+                    Technologies.
+                    My main expertise lies in HTML, CSS, JavaScript, and React, where I enjoy building creative and
+                    responsive web projects.
+                    I am passionate about problem-solving, continuous learning, and improving my skills to secure a
+                    strong career in software development.
+                    Bilingual in Turkish and English, I value clear communication and teamwork, and I aim to combine
+                    technical knowledge with creativity in every project I work on. </p>
+
+
+
+            </div>
+        </div>
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="skills-container mt-5 ">
+    <h2 style="font-weight: bold; font-style: italic; color: white; margin-top: 50px; text-align: center;">My Skills</h2>
+
+
+
+
+
+
+
+
+
+    <!--SKILLS CARDS -->
+
+    <div id="skills" class="container mt-5">
+        <div class="row">
+            <div class="col-md-12" style="text-align: center;">
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    <div class="col">
+                        <div class="card h-100" style="background-color:#070547;">
+                            <img src="/resimler/js.png" class="card-img-top" alt="..." >
+                            <div class="card-body">
+                                <h5 class="card-title" style="color: white; font-weight: bold;">JavaScript</h5>
+                                <p     class="card-text" style="color: white; font-weight: bold;">Basic knowledge of JavaScript, currently learning and practicing fundamental concepts.</p>
+                            </div>
+                            <div class="card-footer">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100" style="background-color:#070547;">
+                            <img src="/resimler/php.png" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title" style="color: white; font-weight: bold;">PHP</h5>
+                                <p class="card-text" style="color: white; font-weight: bold;">
+                                    Basic knowledge of PHP, currently learning and practicing fundamental concepts.</p>
+                            </div>
+                            <div class="card-footer">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100" style="background-color:#070547;">
+                            <img src="/resimler/python.jpg" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title" style="color: white; font-weight: bold;">PYTHON</h5>
+                                <p class="card-text" style="color: white; font-weight: bold;">
+                                    Basic knowledge of PYTHON, currently learning and practicing fundamental concepts.</p>
+                            </div>
+                            <div class="card-footer">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-12" style="text-align: center;">
+               <div class="row row-cols-1 row-cols-md-3 g-4">
+  <div class="col">
+    <div class="card h-100" style="background-color:#070547;">
+      <img src="/resimler/html.png" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title" style="color: white; font-weight: bold;">HTML</h5>
+        <p class="card-text" style="color: white; font-weight: bold;">
+            Basic knowledge of HTML, currently learning and practicing fundamental concepts.</p>
+      </div>
+      <div class="card-footer">
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100" style="background-color:#070547;">
+      <img src="/resimler/css.png" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title" style="color: white; font-weight: bold;  ">CSS</h5>
+        <p class="card-text" style="color: white; font-weight: bold;">
+            Basic knowledge of CSS, currently learning and practicing fundamental concepts.</p>
+      </div>
+      <div class="card-footer">
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100" style="background-color:#070547;">
+      <img src="/resimler/php.png" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title" style="color: white; font-weight: bold;">PHP</h5>
+        <p class="card-text" style="color: white; font-weight: bold;">
+            Basic knowledge of PHP, currently learning and practicing fundamental concepts.</p>
+      </div>
+      <div class="card-footer">
+      </div>
+    </div>
+  </div>
+</div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+
+
+    <!--CONTACT FORM-->
+
+
+
+
+    <div id="contact" class="form-container mt-5" style="border: 8px solid #ffffffaf; padding: 20px; border-radius: 10px; background-color: #070547; ">    
+           <div class="row">
+            <div class="col-md-12" style="text-align: center; margin-top: 50px;">
+                <h2 style="font-weight: bold; font-style: italic; color: white; margin-bottom: 50px;">Contact Me</h2>
+            </div>
+        </div>
+        <div class="row">
+            <form>
+  <div class="mb-3">
+    <label for="name" class="form-label"></label>
+    <input type="text" class="form-control" id="name" aria-describedby="nameHelp" style="color: white; font-weight: bold; height: 50px; background-color: #070547;">
+    <div id="nameHelp" class="form-text" style="color: white; font-weight: bold;">Please enter your full name.</div>
+  </div>
+  <div class="mb-3">
+    <label for="surname" class="form-label"></label>
+    <input type="text" class="form-control" id="surname" aria-describedby="surnameHelp" style="color: white; font-weight: bold; height: 50px; background-color: #070547;">
+    <div id="surnameHelp" class="form-text" style="color: white; font-weight: bold;">Please enter your surname.</div>
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label"></label>
+    <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" style="color: white; font-weight: bold; height: 50px  ; background-color: #070547;">
+    <div id="emailHelp" class="form-text" style="color: white; font-weight: bold;">We'll never share your email with anyone else.</div>
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label"></label>
+    <input type="password" class="form-control" id="exampleInputPassword1" style="color: white; background-color: #070547; height: 50px; font-weight: bold;">
+    <div id="passwordHelp" class="form-text" style="color: white; font-weight: bold;">Please enter your password.</div>
+  </div>
+ 
+  
+</form>
+    <form>
+  <div class="mb-3">
+    <label for="file" class="form-label"></label>
+    <input type="file" class="form-control" id="file" style="color:#070547 ; font-weight: bold; background-color: #070547; color: rgb(209, 7, 7); height: 50px;  ">
+    <div id="fileHelp" class="form-text" style="color: white; font-weight: bold;">Please select a file to upload.</div>
+  </div>
+  <div class="mb-3">
+    <label for="textarea" class="form-label"></label>
+    <textarea class="form-control" id="textarea" rows="3" style="color: white; resize:none; font-weight: bold; background-color: #070547; height: 200px; border: 1px solid #ced4da; border-radius: 10px;"></textarea>
+    <div id="messageHelp" class="form-text" style="color: white; font-weight: bold;">Please enter your message.</div>
+  </div>
+  <div class="mb-3 form-check">
+    <input type="checkbox" class="form-check-input" id="exampleCheck1">
+    <label class="form-check-label" for="exampleCheck1" style="color: white; font-weight: bold;">Check me out</label>
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+        
+        </div>
+    </div>
+
+
+<script src="app.js" ></script>
+</body>
+
+</html>
